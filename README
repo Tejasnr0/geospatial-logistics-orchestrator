@@ -9,29 +9,29 @@ This project solves the complex problem of tracking high-volume driver telemetry
 In fast-paced logistics and ride-hailing platforms, system bottlenecks usually occur during concurrent booking attempts and real-time location updates. This orchestrator separates the high-frequency telemetry ingestion from the transactional booking logic. 
 
 **Key Capabilities:**
-* **Real-Time Telemetry:** Ingests live coordinate streams via Apache Kafka.
-* **Geospatial Queries:** Rapid $O(\log N)$ radius searches utilizing Redis GEO indices.
-* **Atomic Booking Engine:** Implements strict Redis Distributed Locks to prevent race conditions during high-concurrency dispatching.
-* **Live Broadcasting:** Pushes state changes to clients over WebSockets.
+* Real-Time Telemetry: Ingests live coordinate streams via Apache Kafka.
+* Geospatial Queries: Rapid $O(\log N)$ radius searches utilizing Redis GEO indices.
+* Atomic Booking Engine: Implements strict Redis Distributed Locks to prevent race conditions during high-concurrency dispatching.
+* Live Broadcasting: Pushes state changes to clients over WebSockets.
 
 ---
 
 ## 🏗️ System Architecture
 
-1. **Event Streaming (Kafka):** Drivers publish GPS coordinates to a Kafka topic (`telemetry-events`).
-2. **State Management (Redis):** A consumer updates the driver's current location in a Redis Geospatial Index for rapid proximity searches.
-3. **Concurrency Control (Redis Locks):** When an order is matched, a distributed lock is acquired on the specific driver to ensure absolute transactional integrity.
-4. **Asynchronous Persistence:** Historical tracking data is periodically flushed to a persistent data store for auditing and route analytics.
+1. Event Streaming (Kafka): Drivers publish GPS coordinates to a Kafka topic (`telemetry-events`).
+2. State Management (Redis): A consumer updates the driver's current location in a Redis Geospatial Index for rapid proximity searches.
+3. Concurrency Control (Redis Locks): When an order is matched, a distributed lock is acquired on the specific driver to ensure absolute transactional integrity.
+4. Asynchronous Persistence: Historical tracking data is periodically flushed to a persistent data store for auditing and route analytics.
 
 ---
 
 ## 💻 Technology Stack
 
-* **Core Backend:** Java 
-* **Message Broker:** Apache Kafka (Event Streaming)
-* **In-Memory Datastore:** Redis (Geospatial Indexing & Distributed Locks)
-* **Containerization:** Docker & Docker Compose
-* **Networking:** WebSockets (Real-time client updates), REST APIs
+* Core Backend: Java 
+* Message Broker: Apache Kafka (Event Streaming)
+* In-Memory Datastore: Redis (Geospatial Indexing & Distributed Locks)
+* Containerization: Docker & Docker Compose
+* Networking: WebSockets (Real-time client updates), REST APIs
 
 ---
 
