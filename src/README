@@ -1,0 +1,53 @@
+# Geospatial Logistics Orchestrator 🌍🚚
+
+A high-concurrency, event-driven backend system engineered for real-time geospatial tracking, dynamic resource allocation, and strict concurrency control. 
+
+This project solves the complex problem of tracking high-volume driver telemetry while ensuring zero double-booking during order assignments through distributed locking mechanisms. It is designed to be highly scalable, fault-tolerant, and ready for containerized deployment.
+
+## 🎯 Project Overview
+
+In fast-paced logistics and ride-hailing platforms, system bottlenecks usually occur during concurrent booking attempts and real-time location updates. This orchestrator separates the high-frequency telemetry ingestion from the transactional booking logic. 
+
+**Key Capabilities:**
+* **Real-Time Telemetry:** Ingests live coordinate streams via Apache Kafka.
+* **Geospatial Queries:** Rapid $O(\log N)$ radius searches utilizing Redis GEO indices.
+* **Atomic Booking Engine:** Implements strict Redis Distributed Locks to prevent race conditions during high-concurrency dispatching.
+* **Live Broadcasting:** Pushes state changes to clients over WebSockets.
+
+---
+
+## 🏗️ System Architecture
+
+1. **Event Streaming (Kafka):** Drivers publish GPS coordinates to a Kafka topic (`telemetry-events`).
+2. **State Management (Redis):** A consumer updates the driver's current location in a Redis Geospatial Index for rapid proximity searches.
+3. **Concurrency Control (Redis Locks):** When an order is matched, a distributed lock is acquired on the specific driver to ensure absolute transactional integrity.
+4. **Asynchronous Persistence:** Historical tracking data is periodically flushed to a persistent data store for auditing and route analytics.
+
+---
+
+## 💻 Technology Stack
+
+* **Core Backend:** Java 
+* **Message Broker:** Apache Kafka (Event Streaming)
+* **In-Memory Datastore:** Redis (Geospatial Indexing & Distributed Locks)
+* **Containerization:** Docker & Docker Compose
+* **Networking:** WebSockets (Real-time client updates), REST APIs
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+To run this project locally, you must have the following installed:
+* [Docker](https://www.docker.com/products/docker-desktop)
+* [Docker Compose](https://docs.docker.com/compose/install/)
+* Java JDK 17+
+* Maven
+
+### Installation & Setup
+
+1. **Clone the Repository:**
+    ```bash
+    git clone [https://github.com/yourusername/geospatial-logistics-orchestrator.git](https://github.com/yourusername/geospatial-logistics-orchestrator.git)
+    cd geospatial-logistics-orchestrator
+    ```
